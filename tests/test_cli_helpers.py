@@ -35,6 +35,7 @@ _FORBIDDEN_FROM_MAIN = {
     "_http_get_status",
     "_parse_env_file",
     "_import_main_helpers",
+    "_load_grounded_review",
 }
 
 
@@ -144,10 +145,9 @@ def test_listed_helpers_do_not_import_moved_symbols_from_main() -> None:
         leaked = from_main & _FORBIDDEN_FROM_MAIN
         assert not leaked, f"{path.name} still imports {sorted(leaked)} from __main__"
         names = _import_names(src)
-        assert "__main__" not in names or path == _BENCH_PY
-        if path != _BENCH_PY:
-            assert "local_ai_stack.__main__" not in names
-            assert "def _import_main_helpers" not in src
+        assert "__main__" not in names
+        assert "local_ai_stack.__main__" not in names
+        assert "def _import_main_helpers" not in src
 
 
 def test_listed_helpers_bind_from_extracted_modules() -> None:
@@ -178,7 +178,8 @@ def test_listed_helpers_bind_from_extracted_modules() -> None:
     )
 
     assert "_parse_env_file" in _imported_from(bench_src, "local_ai_stack.env_validation")
-    assert "_load_grounded_review" in _imported_from(bench_src, "local_ai_stack.__main__")
+    assert "_load_grounded_review" in _imported_from(bench_src, "local_ai_stack.review_commands")
+    assert "_load_grounded_review" not in _imported_from(bench_src, "local_ai_stack.__main__")
     assert "_parse_env_file" not in _imported_from(bench_src, "local_ai_stack.__main__")
 
 
