@@ -39,7 +39,6 @@ _PARKED_IN_MAIN = (
     "def command_install_verify_logic_hook",
     "def _env_file_from_arg",
     "def _optional_example_file_from_arg",
-    "def _ensure_scan_dev_dependencies",
     "def build_parser",
     "def main() -> int:",
 )
